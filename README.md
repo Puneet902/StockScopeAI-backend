@@ -1,4 +1,21 @@
+<div align="center">
+
+![StockScopeAI Backend Banner](.github-banner.png)
+
 # StockScopeAI Backend 🚀
+
+**AI-Driven Stock Analysis API with Machine Learning**
+
+![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Latest-009688?logo=fastapi&logoColor=white)
+![ML](https://img.shields.io/badge/Machine_Learning-Enabled-FF6F00?logo=tensorflow&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
+![Status](https://img.shields.io/badge/Status-Active-success)
+
+</div>
+
+---
+
 
 A powerful AI-driven stock analysis backend API built with FastAPI, providing real-time NSE stock data analysis, technical indicators, support/resistance levels, and AI-powered chat assistance.
 
