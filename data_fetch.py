@@ -1,22 +1,26 @@
-from nsetools import Nse
+from nsepython import *
 import pandas as pd
 import logging
 
 logger = logging.getLogger(__name__)
-nse = Nse()
 
 def fetch_nse_data(symbol: str):
     try:
         logger.info(f"📊 Fetching NSE data for {symbol}...")
-        quote = nse.get_quote(symbol)
-
-        if not quote:
+        
+        # Fetch quote data using nsepython
+        quote = nse_quote(symbol)
+        
+        if not quote or 'priceInfo' not in quote:
             raise ValueError(f"⚠️ No data found for symbol {symbol}")
-
-        last_price = float(quote.get("lastPrice", 0))
-        day_high = float(quote.get("dayHigh", 0))
-        day_low = float(quote.get("dayLow", 0))
-        prev_close = float(quote.get("previousClose", last_price))
+        
+        price_info = quote['priceInfo']
+        
+        # Extract price data
+        last_price = float(price_info.get("lastPrice", 0))
+        day_high = float(price_info.get("intraDayHighLow", {}).get("max", 0))
+        day_low = float(price_info.get("intraDayHighLow", {}).get("min", 0))
+        prev_close = float(price_info.get("previousClose", last_price))
         
         # Fallback: if dayHigh/dayLow are 0 or missing, estimate from current price
         if day_high == 0 or day_high < last_price:
