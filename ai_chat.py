@@ -11,7 +11,7 @@ logging.basicConfig(level=logging.INFO)
 env_path = pathlib.Path(__file__).parent / ".env"
 load_dotenv(dotenv_path=env_path)
 
-GOOGLE_API_KEY = "AIzaSyDcu98_HJ7BnV8KXArjry42VThDzLCGYN8"
+GOOGLE_API_KEY = ""
 if GOOGLE_API_KEY:
     genai.configure(api_key=GOOGLE_API_KEY)
     logger.info("✅ Google Gemini API configured successfully")
